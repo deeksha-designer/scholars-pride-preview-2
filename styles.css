@@ -1671,7 +1671,7 @@ html{scrollbar-gutter:stable}
 .media-pause:focus-visible{width:auto!important;height:auto!important;min-height:42px!important;clip:auto!important;margin:0!important;padding:9px 14px!important;overflow:visible!important;z-index:20!important}
 .hero-video-pause:focus-visible{right:calc(var(--rail-width) + var(--pad));bottom:clamp(28px,4vh,48px)}
 .campus-pause:focus-visible{top:18px;right:var(--pad)}
-.button,.admission-cta,.menu-action{min-height:48px!important;gap:10px;padding:12px 20px!important;border-radius:2px!important;font-family:var(--font-body)!important;font-size:14px!important;font-weight:750!important;letter-spacing:0!important;transition:transform .18s ease-out,background-color .18s ease-out,color .18s ease-out!important}
+.button,.admission-cta,.menu-action{min-height:48px!important;gap:10px;padding:12px 20px!important;border-radius:999px!important;font-family:var(--font-body)!important;font-size:14px!important;font-weight:750!important;letter-spacing:0!important;transition:transform .18s ease-out,background-color .18s ease-out,color .18s ease-out!important}
 .button i,.admission-cta i,.text-link i,.footer-call i,.campus-card-arrow{font-size:.88em;transition:transform .18s ease-out}
 .button:hover i,.admission-cta:hover i,.text-link:hover i,.footer-call:hover i{transform:translateX(3px)}
 .site-footer .footer-cta,.site-footer .footer-cta .section-title,.site-footer .footer-cta .section-title .heading-accent,.site-footer .footer-cta p,.site-footer .footer-cta a{color:#fff!important}
@@ -1728,4 +1728,22 @@ body.menu-open .hero-rail .menu-toggle .rail-symbol{font-size:20px!important}
   .redesigned-header .nav-shell.header-frame{padding:10px var(--pad)}
   .hero-video-copy.header-frame{width:calc(100% - var(--rail-width));margin-right:var(--rail-width);margin-bottom:70px;margin-left:0;padding-inline:var(--pad)}
   .footer-cta>div:last-child{align-items:flex-start;justify-content:flex-start;flex-direction:column;gap:16px}
+}
+
+/* Requested hero/footer refinements using the existing frame and CTA systems. */
+.redesigned-header::before{position:absolute;z-index:0;top:0;left:0;width:calc(100% + var(--rail-width));height:clamp(150px,22vh,230px);background:linear-gradient(180deg,rgba(3,12,16,.78) 0%,rgba(3,12,16,.38) 48%,rgba(3,12,16,0) 100%);content:"";pointer-events:none}
+.redesigned-header .nav-shell.header-frame{position:relative;z-index:1;background:transparent!important}
+.hero-video-copy.header-frame{display:flex;align-items:center;flex-direction:column;margin-bottom:0!important;padding-bottom:42px!important;text-align:center!important}
+.hero-video-copy.header-frame h1{margin-right:auto!important;margin-left:auto!important;text-align:center!important}
+.hero-video-copy.header-frame>span{margin-right:auto!important;margin-left:auto!important;text-align:center!important}
+.hero-rail{gap:clamp(12px,1.8vh,18px)}
+.hero-rail .menu-toggle{margin-top:20px!important}
+.hero-rail .enquiry-open{transition:opacity .2s ease,visibility .2s ease}
+body.menu-open .hero-rail .enquiry-open{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+.footer-cta{width:100%;padding-right:max(var(--pad),calc((100% - var(--max))/2))!important;padding-left:max(var(--pad),calc((100% - var(--max))/2))!important}
+.footer-cta>div:first-child{justify-self:start}
+.footer-cta>div:last-child{justify-self:end}
+@media(max-width:760px){
+  .hero-video-copy.header-frame{margin-bottom:0!important;padding-bottom:42px!important}
+  .footer-cta>div:last-child{justify-self:start}
 }
