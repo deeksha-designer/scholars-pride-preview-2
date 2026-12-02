@@ -16,7 +16,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="styles.css?v=58" />
+    <link rel="stylesheet" href="styles.css?v=59" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -31,13 +31,13 @@
         <div class="header-actions">
           <a class="hero-header-link" href="#about">About</a>
           <a class="hero-header-link" href="#academics">Academic</a>
-          <a class="portal-link" href="https://scholars.campussoft.in/" target="_blank" rel="noopener" aria-label="Open School Portal"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span>School Portal</span></a>
+          <a class="portal-link cta" href="https://scholars.campussoft.in/" target="_blank" rel="noopener" aria-label="Open School Portal"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span>School Portal</span></a>
         </div>
       </div>
       <nav class="fullscreen-menu" id="primary-nav" aria-label="Full site navigation" aria-hidden="true">
         <div class="header-frame fullscreen-menu-inner">
           <div class="menu-topline"><a class="menu-wordmark" href="#top" aria-label="Scholars Pride School home"><img src="assets/logo.png" alt="Scholars Pride School" width="58" height="58" /></a></div>
-          <div class="menu-quick-actions"><a class="menu-action" href="#visit">Visit campus</a><a class="menu-action" href="#faq">Parent FAQs</a><a class="menu-action" href="mailto:scholarspride.edu@gmail.com?subject=Admission%20enquiry">Enquire</a><a class="menu-action" href="#visit">Contact us</a></div>
+          <div class="menu-quick-actions"><a class="menu-action cta" href="#visit">Visit campus <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a class="menu-action cta" href="#faq">Parent FAQs <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a class="menu-action cta" href="mailto:scholarspride.edu@gmail.com?subject=Admission%20enquiry">Enquire <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a class="menu-action cta" href="#visit">Contact us <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
           <div class="menu-columns">
             <div class="menu-column"><section><h2>About</h2><a href="#about">School overview &amp; legacy</a><a href="https://www.scholarspride.edu.in/directors-message/">Vision, mission &amp; values</a><a href="#campus">Campus &amp; infrastructure</a><a href="#visit">Visit the school</a></section></div>
             <div class="menu-column"><section><h2>Academics</h2><a href="#academics" data-select-stage="pre">Pre-Primary</a><a href="#academics" data-select-stage="primary">Primary · Classes I–V</a><a href="#academics" data-select-stage="middle">Middle · Classes VI–VIII</a><a href="#academics" data-select-stage="secondary">Secondary · Classes IX–X</a><a href="#academics" data-select-stage="senior">Senior Secondary · XI–XII</a><a href="https://www.scholarspride.edu.in/academic-syllabus/">Class-wise syllabus <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></section></div>
@@ -341,8 +341,8 @@
           </div>
           <a class="nav-contact" href="#visit">Contact</a>
         </nav>
-        <a class="admission-cta" href="#admissions"
-          >Explore admissions <span aria-hidden="true">↗</span></a
+        <a class="admission-cta cta" href="#admissions"
+          >Explore admissions <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a
         >
       </div>
     </header>
@@ -373,16 +373,27 @@
       </div>
     </dialog>
     <dialog class="enquiry-dialog" id="enquiry-dialog" aria-labelledby="enquiry-title">
-      <form class="enquiry-shell" action="mailto:scholarspride.edu@gmail.com" method="post" enctype="text/plain">
-        <button class="enquiry-close" type="button" aria-label="Close enquiry form"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-        <h2 id="enquiry-title">Begin a conversation with Scholars Pride.</h2>
-        <label>Parent or guardian name<input name="Name" autocomplete="name" required /></label>
-        <label>Email address<input name="Email" type="email" autocomplete="email" required /></label>
-        <label>Phone number<input name="Phone" type="tel" autocomplete="tel" required /></label>
-        <label>Class of interest<input name="Class" /></label>
-        <label>Message<textarea name="Message" rows="4"></textarea></label>
-        <button class="button" type="submit">Send enquiry</button>
-      </form>
+      <div class="enquiry-modal">
+        <div class="enquiry-brand" aria-hidden="true">
+          <img src="assets/student-classroom.jpeg" alt="" />
+          <div>
+            <img class="enquiry-brand-logo" src="assets/logo.png" alt="" />
+            <h2>Scholars Pride School</h2>
+            <p>Where young minds blossom.</p>
+            <span>Since 1980 · CBSE affiliated</span>
+          </div>
+        </div>
+        <form class="enquiry-shell" action="mailto:scholarspride.edu@gmail.com?subject=Admission%20enquiry" method="post" enctype="text/plain">
+          <button class="enquiry-close" type="button" aria-label="Close admission enquiry"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+          <header><h2 id="enquiry-title">Admission Open</h2><p>Start your child’s learning journey with us.</p></header>
+          <label><span>Parent’s Name</span><input name="Parent Name" autocomplete="name" placeholder="Parent’s Name" required /></label>
+          <label><span>Student’s Name</span><input name="Student Name" autocomplete="off" placeholder="Student’s Name" required /></label>
+          <label><span>Mobile Number</span><input name="Mobile Number" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+() -]{8,15}" placeholder="Mobile Number" required /></label>
+          <label><span>Email Address</span><input name="Email Address" type="email" autocomplete="email" placeholder="Email Address" required /></label>
+          <label><span>Class Seeking Admission</span><select name="Class Seeking Admission" required><option value="" selected disabled>Class Seeking Admission</option><option>Pre-Nursery</option><option>Nursery</option><option>Kindergarten</option><option>Class I</option><option>Class II</option><option>Class III</option><option>Class IV</option><option>Class V</option><option>Class VI</option><option>Class VII</option><option>Class VIII</option><option>Class IX</option><option>Class X</option><option>Class XI</option><option>Class XII</option></select></label>
+          <button class="button cta enquiry-submit" type="submit">Enquire Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        </form>
+      </div>
     </dialog>
     <main id="main">
       <section class="hero-video" aria-label="Scholars Pride highlights">
@@ -391,7 +402,7 @@
         </video>
         <div class="hero-video-scrim" aria-hidden="true"></div>
         <div class="hero-video-copy header-frame">
-          <h1>Scholars Pride School.</h1>
+          <h1>Inspiring Minds. Shaping Futures.</h1>
           <span>Purposeful learning, confident expression and a complete CBSE journey from Pre-Nursery to Class XII.</span>
         </div>
         <button class="media-pause hero-video-pause" type="button" aria-pressed="false" aria-label="Pause hero video"><i class="fa-solid fa-pause" aria-hidden="true"></i><span>Pause video</span></button>
@@ -433,7 +444,7 @@
         <div class="about-story">
           <p class="about-lead">Founded in 1980 as Gita Convent School, the institution became Scholars Pride in 2016—carrying forward a long-standing commitment to learning in Faridabad.</p>
           <p>The mission centres on holistic, value-based and affordable quality education in a learning-focused environment.</p>
-          <a class="button" href="https://www.scholarspride.edu.in/directors-message/">Read our vision and values <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          <a class="button cta" href="https://www.scholarspride.edu.in/directors-message/">Read our vision and values <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
       </section>
       </div>
@@ -929,9 +940,9 @@
               year.
             </p>
             <a
-              class="button"
+              class="button cta"
               href="https://www.scholarspride.edu.in/wp-content/uploads/2026/04/Class-X-Insta.jpg"
-              >View original source ↗</a
+              >View original source <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a
             >
           </article>
         </div>
@@ -991,13 +1002,13 @@
           </p>
           <div class="admission-actions">
             <a
-              class="button"
+              class="button cta"
               href="https://www.scholarspride.edu.in/wp-content/uploads/2026/02/Fee-Structure-2026-27.pdf"
-              >View fee structure ↗</a
+              >View fee structure <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a
             ><a
-              class="button outline"
+              class="button outline cta"
               href="mailto:scholarspride.edu@gmail.com?subject=Admission%20enquiry"
-              >Start an enquiry</a
+              >Start an enquiry <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a
             >
           </div>
         </div>
@@ -1178,9 +1189,9 @@
           </p>
           <div class="actions">
             <a
-              class="button"
+              class="button cta"
               href="https://www.google.com/maps/search/?api=1&query=Scholars+Pride+School+Sector+16+Faridabad"
-              >Get directions <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a
+              >Get directions <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a
             ><a
               class="text-link"
               href="mailto:scholarspride.edu@gmail.com?subject=Campus%20visit%20request"
@@ -1198,9 +1209,9 @@
         </div>
         <div>
           <a
-            class="button"
+            class="button cta"
             href="mailto:scholarspride.edu@gmail.com?subject=Admission%20enquiry"
-            >Admission enquiry <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a
+            >Admission enquiry <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a
           ><a class="footer-call" href="tel:9811830100">Call 98118 30100 <i class="fa-solid fa-phone" aria-hidden="true"></i></a>
         </div>
       </div>
@@ -1281,6 +1292,6 @@
         <div class="footer-wordmark" aria-hidden="true">Scholars Pride</div>
       </div>
     </footer>
-    <script src="script.js?v=28"></script>
+    <script src="script.js?v=29"></script>
   </body>
 </html>

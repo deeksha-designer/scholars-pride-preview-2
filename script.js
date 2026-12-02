@@ -77,7 +77,7 @@ document.querySelectorAll('[data-select-stage]').forEach(link=>link.addEventList
 const results={x:{year:'2025–26',title:'Class X results',body:'Open the school-published result image for the stated academic year.',href:'https://www.scholarspride.edu.in/wp-content/uploads/2026/04/Class-X-Insta.jpg'},xii:{year:'2024–25',title:'Class XII results',body:'Open the official result PDF published by the school.',href:'https://www.scholarspride.edu.in/wp-content/uploads/2025/12/Result-Class-XII.pdf'},jee:{year:'2024–25',title:'JEE Main achievements',body:'Open the official JEE Main achievement PDF published by the school.',href:'https://www.scholarspride.edu.in/wp-content/uploads/2025/12/Jee-Mains-2024-25.pdf'}};
 const resultTabs=[...document.querySelectorAll('.result-tabs button')];
 const resultPanel=document.querySelector('#result-panel');
-resultTabs.forEach(tab=>tab.addEventListener('click',()=>{resultTabs.forEach(item=>item.setAttribute('aria-selected',String(item===tab)));const item=results[tab.dataset.result];resultPanel.innerHTML=`<p class="result-year">${item.year}</p><h3>${item.title}</h3><p>${item.body}</p><a class="button" href="${item.href}">View original source ↗</a>`}));
+resultTabs.forEach(tab=>tab.addEventListener('click',()=>{resultTabs.forEach(item=>item.setAttribute('aria-selected',String(item===tab)));const item=results[tab.dataset.result];resultPanel.innerHTML=`<p class="result-year">${item.year}</p><h3>${item.title}</h3><p>${item.body}</p><a class="button cta" href="${item.href}">View original source <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>`}));
 
 const slides=[...document.querySelectorAll('.slide')];
 const dotsWrap=document.querySelector('.slider-dots');
@@ -159,9 +159,12 @@ searchResults?.addEventListener('click',event=>{if(event.target.closest('a'))sea
 searchDialog?.addEventListener('click',event=>{if(event.target===searchDialog)searchDialog.close()});
 
 const enquiryDialog=document.querySelector('#enquiry-dialog');
-document.querySelector('.enquiry-open')?.addEventListener('click',()=>enquiryDialog?.showModal());
+const enquirySessionKey='scholars-pride-enquiry-seen';
+function showEnquiry(){if(enquiryDialog&&!enquiryDialog.open)enquiryDialog.showModal()}
+document.querySelector('.enquiry-open')?.addEventListener('click',showEnquiry);
 document.querySelector('.enquiry-close')?.addEventListener('click',()=>enquiryDialog?.close());
 enquiryDialog?.addEventListener('click',event=>{if(event.target===enquiryDialog)enquiryDialog.close()});
+try{if(!sessionStorage.getItem(enquirySessionKey)){sessionStorage.setItem(enquirySessionKey,'1');requestAnimationFrame(showEnquiry)}}catch{requestAnimationFrame(showEnquiry)}
 
 const heroVideo=document.querySelector('.hero-video-media');
 const heroVideoPause=document.querySelector('.hero-video-pause');
