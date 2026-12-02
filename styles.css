@@ -1495,7 +1495,6 @@ body{padding-right:var(--rail-width)}
 .hero-rail .rail-phone{display:flex}
 .hero-rail .enquiry-open{height:92px!important;min-height:92px;margin-top:auto}
 .about-stats-panel{width:min(calc(100% - 2 * var(--pad)),var(--max));max-width:var(--max);margin:0 auto;padding:clamp(62px,7vw,96px) 0;background:transparent}
-.about-stats-title{margin-bottom:42px}
 .about-intro,.journey>.section-heading,.campus>.section-heading,.why-heading,.admission-intro,.news-head,.alumni-head{text-align:center!important}
 .about-intro>p:last-child,.journey>.section-heading>p:last-child,.campus>.section-heading>p:last-child,.why-heading>p:last-child,.admission-intro>p:last-child,.news-head>p:last-child,.alumni-head>p:last-child{margin-right:auto!important;margin-left:auto!important;text-align:center!important}
 .about-intro .section-context,.journey>.section-heading .section-context,.campus>.section-heading .section-context,.why-heading .section-context,.admission-intro .section-context,.news-head .section-context,.alumni-head .section-context{text-align:center!important}
@@ -1568,7 +1567,7 @@ body.menu-open .hero-rail .menu-toggle .rail-symbol{font-size:29px;font-weight:3
 /* Full-width section surfaces, one section-title system and final Exeter menu shell. */
 .section{position:relative;isolation:isolate}
 .section::before{position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:calc(100vw - var(--rail-width));transform:translateX(-50%);background:inherit;content:"";pointer-events:none}
-.section-title,.section-title .script-word{margin-top:0!important;margin-bottom:0!important;font-family:var(--font-display)!important;font-size:var(--section-title-size)!important;font-weight:600!important;line-height:1.04!important;letter-spacing:0!important}
+.section-title,.section-title .script-word{margin-bottom:0!important;font-family:var(--font-display)!important;font-size:var(--section-title-size)!important;font-weight:600!important;line-height:1.04!important;letter-spacing:0!important}
 .section-title+ p{margin-top:22px}
 .fullscreen-menu{z-index:55;inset:0;width:100vw;height:100dvh}
 .fullscreen-menu-inner{width:calc(100% - var(--rail-width));max-width:none;margin:0;padding-right:clamp(28px,4.5vw,72px);padding-left:clamp(28px,4.5vw,72px)}
@@ -1605,4 +1604,61 @@ body.menu-open .hero-rail .menu-toggle span:last-child{display:block;color:#fff}
   .menu-column{padding:0 0 20px!important;border-left:0}
   .menu-column section{padding-bottom:24px!important}
   .menu-socials{padding-left:0}
+}
+
+/* Production-readiness refinements: preserve the approved layout, unify states. */
+.principal[hidden],.results[hidden],.alumni[hidden],.admissions[hidden],.news[hidden]{display:none!important}
+.redesigned-header .nav-shell{height:100px;align-items:center;background:linear-gradient(180deg,rgba(3,12,16,.58),transparent)}
+.redesigned-header .brand,.redesigned-header .header-actions{height:100%;align-items:center}
+.redesigned-header .brand{display:flex}
+.hero-video-scrim{background:linear-gradient(90deg,rgba(2,10,13,.62) 0%,rgba(2,10,13,.23) 58%,rgba(2,10,13,.12) 100%)}
+.hero-video-copy>span{max-width:48ch;text-shadow:0 2px 18px rgba(0,0,0,.72)}
+.section-title{margin:0!important;text-wrap:balance}
+.section-heading>p:last-child{margin-bottom:0}
+.about{align-items:start}
+.about-video,.about-story{align-self:start}
+.about-video iframe{display:block;width:100%;height:100%;border:0}
+.about-stats-panel .about-facts p{display:flex;min-width:0;align-items:center;flex-direction:column;text-align:center}
+.about-stats-panel .about-facts strong{display:grid;aspect-ratio:1;place-items:center;flex:none}
+.about-stats-panel .about-facts span{max-width:18ch;margin-top:14px;line-height:1.25}
+.about-stats-panel .about-facts span{max-width:20ch;margin-top:24px;color:var(--ink);font-size:16px;font-weight:500;line-height:20px;text-transform:capitalize}
+.stage-tabs{align-items:stretch}
+.stage-tabs button{height:100%;min-height:76px}
+.button,.admission-cta,.menu-action{min-height:46px;padding:11px 20px;line-height:1.2}
+.button:focus-visible,.admission-cta:focus-visible,.menu-action:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.footer-links>div{min-width:0}.footer-links h2{margin-top:0}.footer-links a{line-height:1.45}
+.media-pause{display:inline-flex;z-index:6;min-height:42px;align-items:center;gap:9px;padding:9px 14px;border:1px solid rgba(255,255,255,.72);border-radius:999px;background:rgba(4,13,17,.58);color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.media-pause:hover{background:rgba(4,13,17,.84)}
+.media-pause:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero-video-pause{position:absolute;right:calc(var(--rail-width) + var(--pad));bottom:clamp(28px,4vh,48px)}
+.campus-pause{position:absolute;z-index:5;top:18px;right:var(--pad)}
+.campus-marquee.is-paused .campus-row{animation-play-state:paused!important}
+.campus-row button{height:250px}
+.campus-row img{aspect-ratio:auto}
+
+@media(max-width:1100px){
+  .footer-links{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:42px}
+}
+@media(max-width:760px){
+  :root{--rail-width:56px}
+  .redesigned-header .nav-shell{height:82px;padding:10px 12px}
+  .redesigned-header .brand img{width:48px;height:48px}
+  .redesigned-header .portal-link{min-height:38px!important;padding:0 15px!important}
+  .hero-video{padding-right:calc(var(--rail-width) + 20px)}
+  .hero-video-pause{right:calc(var(--rail-width) + 16px);bottom:26px}
+  .media-pause span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .media-pause{width:42px;justify-content:center;padding:0}
+  .about-stats-panel .about-facts strong{width:104px!important}
+  .stage-tabs button{min-height:72px}
+  .campus-pause{right:16px}
+  .footer-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 24px}
+}
+@media(max-width:480px){
+  .footer-links{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal,.reveal.is-visible{opacity:1;transform:none;transition:none}
+  .campus-row{animation-play-state:paused!important}
+  .button,.admission-cta,.stage-tabs button,.campus-row img{transition:none!important}
 }

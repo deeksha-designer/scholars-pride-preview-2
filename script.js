@@ -61,11 +61,11 @@ nav?.addEventListener('click',event=>{if(event.target.closest('a'))setMenu(false
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav?.classList.contains('is-open'))setMenu(false)});
 
 const stageContent={
-  pre:{label:'Pre-Primary',title:'Early foundations, thoughtfully begun.',body:'The school serves learners from Pre-Nursery onward. Detailed stage curriculum, assessment and activity information awaits academic approval.',image:'assets/gallery-joy.jpg',alt:'A young Scholars Pride learner'},
-  primary:{label:'Primary · Classes I–V',title:'Foundations grow into confident learning.',body:'The official class-wise syllabus is available through the school. Stage-specific teaching, assessment and activity information awaits academic approval.',image:'assets/student-classroom.jpeg',alt:'Primary learners at Scholars Pride'},
-  middle:{label:'Middle · Classes VI–VIII',title:'Curiosity meets greater independence.',body:'Subject pathways, teaching methods and verified co-curricular links require confirmation from the academic team before publication.',image:'assets/news-school-life.jpg',alt:'Middle-school learners participating in school life'},
-  secondary:{label:'Secondary · Classes IX–X',title:'Focused learning with clear resources.',body:'Published syllabus, examination information and verified results are available through the school’s official sources.',image:'assets/public-speaking.jpg',alt:'Scholars Pride students participating in public speaking'},
-  senior:{label:'Senior Secondary · Classes XI–XII',title:'Senior learning, easier to navigate.',body:'Streams, subject combinations, eligibility and counselling information must be confirmed by the school before publication.',image:'assets/gallery-event-web.jpg',alt:'Senior students participating in a Scholars Pride event'}
+  pre:{label:'Pre-Primary',title:'Early foundations, thoughtfully begun.',body:'Scholars Pride welcomes learners from Pre-Nursery onward. Families can explore the school’s official academic overview and class-wise resources below.',image:'assets/gallery-joy.jpg',alt:'A young Scholars Pride learner'},
+  primary:{label:'Primary · Classes I–V',title:'Foundations grow into confident learning.',body:'Primary learners progress through Classes I to V. The school’s current class-wise syllabus is available through the official resource link below.',image:'assets/student-classroom.jpeg',alt:'Primary learners at Scholars Pride'},
+  middle:{label:'Middle · Classes VI–VIII',title:'Curiosity meets greater independence.',body:'The middle stage covers Classes VI to VIII, with official syllabus and academic resources available directly from the school.',image:'assets/news-school-life.jpg',alt:'Middle-school learners participating in school life'},
+  secondary:{label:'Secondary · Classes IX–X',title:'Focused learning with clear resources.',body:'The secondary stage covers Classes IX and X. Published syllabus and examination information are available through the school’s official sources.',image:'assets/public-speaking.jpg',alt:'Scholars Pride students participating in public speaking'},
+  senior:{label:'Senior Secondary · Classes XI–XII',title:'Senior learning, easier to navigate.',body:'The senior secondary stage covers Classes XI and XII. Use the official academic overview and syllabus links for current school information.',image:'assets/gallery-event-web.jpg',alt:'Senior students participating in a Scholars Pride event'}
 };
 const stageTabs=[...document.querySelectorAll('.stage-tabs [role="tab"]')];
 const stagePanel=document.querySelector('#stage-panel');
@@ -143,6 +143,7 @@ const searchOpens=[...document.querySelectorAll('.search-open')];
 const searchInput=document.querySelector('#site-search-input');
 const searchResults=document.querySelector('.search-results');
 const searchableLinks=[...document.querySelectorAll('#primary-nav a,.footer-links a,main a[href]')]
+  .filter(link=>!link.closest('[hidden]'))
   .filter((link,index,links)=>link.textContent.trim()&&links.findIndex(item=>item.href===link.href)===index)
   .map(link=>({label:link.textContent.replace(/[↗→]/g,'').trim(),href:link.getAttribute('href')}));
 
@@ -150,7 +151,7 @@ function renderSearch(query=''){
   if(!searchResults)return;
   const term=query.trim().toLowerCase().replace(/\bfees\b/g,'fee');
   const matches=(term?searchableLinks.filter(item=>`${item.label} ${item.href}`.toLowerCase().includes(term)):searchableLinks.slice(0,8)).slice(0,12);
-  searchResults.innerHTML=matches.length?matches.map(item=>`<a href="${item.href}">${item.label}</a>`).join(''):'<p class="search-empty">No matching resource found. Try “fees”, “calendar”, “results” or “campus”.</p>';
+  searchResults.innerHTML=matches.length?matches.map(item=>`<a href="${item.href}">${item.label}</a>`).join(''):'<p class="search-empty">No matching resource found. Try “fees”, “calendar”, “academics” or “campus”.</p>';
 }
 searchOpens.forEach(searchOpen=>searchOpen.addEventListener('click',()=>{renderSearch();searchDialog.showModal();requestAnimationFrame(()=>searchInput?.focus())}));
 searchInput?.addEventListener('input',()=>renderSearch(searchInput.value));
@@ -161,6 +162,39 @@ const enquiryDialog=document.querySelector('#enquiry-dialog');
 document.querySelector('.enquiry-open')?.addEventListener('click',()=>enquiryDialog?.showModal());
 document.querySelector('.enquiry-close')?.addEventListener('click',()=>enquiryDialog?.close());
 enquiryDialog?.addEventListener('click',event=>{if(event.target===enquiryDialog)enquiryDialog.close()});
+
+const heroVideo=document.querySelector('.hero-video-media');
+const heroVideoPause=document.querySelector('.hero-video-pause');
+const campusPause=document.querySelector('.campus-pause');
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+
+function setHeroVideoPaused(paused){
+  if(!heroVideo||!heroVideoPause)return;
+  if(paused)heroVideo.pause();else heroVideo.play().catch(()=>{});
+  heroVideoPause.setAttribute('aria-pressed',String(paused));
+  heroVideoPause.setAttribute('aria-label',paused?'Play hero video':'Pause hero video');
+  heroVideoPause.querySelector('i')?.classList.toggle('fa-play',paused);
+  heroVideoPause.querySelector('i')?.classList.toggle('fa-pause',!paused);
+  const label=heroVideoPause.querySelector('span');
+  if(label)label.textContent=paused?'Play video':'Pause video';
+}
+
+function setCampusPaused(paused){
+  const marquee=document.querySelector('.campus-marquee');
+  if(!marquee||!campusPause)return;
+  marquee.classList.toggle('is-paused',paused);
+  campusPause.setAttribute('aria-pressed',String(paused));
+  campusPause.setAttribute('aria-label',paused?'Play campus gallery':'Pause campus gallery');
+  campusPause.querySelector('i')?.classList.toggle('fa-play',paused);
+  campusPause.querySelector('i')?.classList.toggle('fa-pause',!paused);
+  const label=campusPause.querySelector('span');
+  if(label)label.textContent=paused?'Play gallery':'Pause gallery';
+}
+
+heroVideoPause?.addEventListener('click',()=>setHeroVideoPaused(heroVideoPause.getAttribute('aria-pressed')!=='true'));
+campusPause?.addEventListener('click',()=>setCampusPaused(campusPause.getAttribute('aria-pressed')!=='true'));
+if(reducedMotion.matches){setHeroVideoPaused(true);setCampusPaused(true)}
+if(heroVideo){new IntersectionObserver(([entry])=>{if(!entry.isIntersecting&&!heroVideo.paused)heroVideo.pause()},{threshold:.05}).observe(heroVideo)}
 
 const starTrack=document.querySelector('.star-track');
 const moveStarTrack=direction=>{
