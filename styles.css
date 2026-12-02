@@ -1708,8 +1708,10 @@ body.menu-open .hero-rail .menu-toggle .rail-symbol{font-size:20px!important}
 .hero-video{padding:0!important}
 .hero-video-copy.header-frame{width:min(calc(100% - var(--rail-width)),var(--max));max-width:var(--max)!important;margin:auto auto clamp(54px,8vh,90px) max(0px,calc((100% - var(--rail-width) - var(--max))/2));padding-inline:var(--pad)}
 .hero-video-copy.header-frame p,.hero-video-copy.header-frame h1,.hero-video-copy.header-frame>span{margin-left:0;margin-right:0;text-align:left!important}
-.fa-solid{font-family:"Font Awesome 7 Free"!important;font-style:normal;font-weight:900!important}
-.fa-brands{font-family:"Font Awesome 7 Brands"!important;font-style:normal;font-weight:400!important}
+.fa-solid{--fa-family:"Font Awesome 7 Free";font-family:"Font Awesome 7 Free"!important;font-style:normal;font-weight:900!important}
+.fa-solid::before{font-family:"Font Awesome 7 Free"!important;font-weight:900!important}
+.fa-brands{--fa-family:"Font Awesome 7 Brands";font-family:"Font Awesome 7 Brands"!important;font-style:normal;font-weight:400!important}
+.fa-brands::before{font-family:"Font Awesome 7 Brands"!important;font-weight:400!important}
 .search-close,.enquiry-close{display:grid;place-items:center;color:var(--ink)}
 .search-close i,.enquiry-close i{font-size:22px}
 .footer-links a i{margin-left:5px;font-size:.72em}
