@@ -159,12 +159,11 @@ searchResults?.addEventListener('click',event=>{if(event.target.closest('a'))sea
 searchDialog?.addEventListener('click',event=>{if(event.target===searchDialog)searchDialog.close()});
 
 const enquiryDialog=document.querySelector('#enquiry-dialog');
-const enquirySessionKey='scholars-pride-enquiry-seen';
 function showEnquiry(){if(enquiryDialog&&!enquiryDialog.open)enquiryDialog.showModal()}
 document.querySelector('.enquiry-open')?.addEventListener('click',showEnquiry);
 document.querySelector('.enquiry-close')?.addEventListener('click',()=>enquiryDialog?.close());
 enquiryDialog?.addEventListener('click',event=>{if(event.target===enquiryDialog)enquiryDialog.close()});
-try{if(!sessionStorage.getItem(enquirySessionKey)){sessionStorage.setItem(enquirySessionKey,'1');requestAnimationFrame(showEnquiry)}}catch{requestAnimationFrame(showEnquiry)}
+requestAnimationFrame(showEnquiry);
 
 const heroVideo=document.querySelector('.hero-video-media');
 const heroVideoPause=document.querySelector('.hero-video-pause');
