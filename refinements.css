@@ -16,3 +16,11 @@
 .visit{--section-bg:var(--mist);background:linear-gradient(90deg,var(--section-bg) 0%,transparent 100%)}
 .site-footer{--section-bg:var(--ink);background:linear-gradient(90deg,var(--section-bg) 0%,transparent 100%)}
 .footer-cta{--section-bg:var(--red);background:linear-gradient(90deg,var(--section-bg) 0%,transparent 100%)}
+
+/* Admission popup sizing and compact enquiry action. */
+.enquiry-modal{display:grid;grid-template-columns:50% 50%;min-height:100%;background:#fff}
+.enquiry-brand>div{position:relative;padding:30px;background:var(--red)}
+.enquiry-brand h2{max-width:100%;margin:0;font-size:36px;line-height:46px}
+.enquiry-brand p{margin:6px 0 0;font-size:20px;line-height:30px}
+.enquiry-submit{width:max-content;align-self:flex-start}
+@media(max-width:760px){.enquiry-modal{display:block}.enquiry-submit{width:max-content}}
