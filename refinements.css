@@ -16,6 +16,8 @@
 .visit{--section-bg:var(--mist);background:linear-gradient(90deg,var(--section-bg) 0%,transparent 100%)}
 .site-footer{--section-bg:var(--ink);background:linear-gradient(90deg,var(--section-bg) 0%,transparent 100%)}
 .footer-cta{--section-bg:var(--red);background:linear-gradient(90deg,var(--section-bg) 0%,transparent 100%)}
+.site-footer{background:var(--ink)}
+.footer-cta{background:var(--red)}
 
 /* Admission popup sizing and compact enquiry action. */
 .enquiry-modal{display:grid;grid-template-columns:50% 50%;min-height:100%;background:#fff}
