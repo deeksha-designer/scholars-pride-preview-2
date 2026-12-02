@@ -172,7 +172,7 @@ const campusPause=document.querySelector('.campus-pause');
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 
 function setHeroVideoPaused(paused){
-  if(!heroVideo||!heroVideoPause)return;
+  if(!(heroVideo instanceof HTMLVideoElement)||!heroVideoPause)return;
   if(paused)heroVideo.pause();else heroVideo.play().catch(()=>{});
   heroVideoPause.setAttribute('aria-pressed',String(paused));
   heroVideoPause.setAttribute('aria-label',paused?'Play hero video':'Pause hero video');
@@ -197,7 +197,7 @@ function setCampusPaused(paused){
 heroVideoPause?.addEventListener('click',()=>setHeroVideoPaused(heroVideoPause.getAttribute('aria-pressed')!=='true'));
 campusPause?.addEventListener('click',()=>setCampusPaused(campusPause.getAttribute('aria-pressed')!=='true'));
 if(reducedMotion.matches){setHeroVideoPaused(true);setCampusPaused(true)}
-if(heroVideo){new IntersectionObserver(([entry])=>{if(!entry.isIntersecting&&!heroVideo.paused)heroVideo.pause()},{threshold:.05}).observe(heroVideo)}
+if(heroVideo instanceof HTMLVideoElement){new IntersectionObserver(([entry])=>{if(!entry.isIntersecting&&!heroVideo.paused)heroVideo.pause()},{threshold:.05}).observe(heroVideo)}
 
 const starTrack=document.querySelector('.star-track');
 const moveStarTrack=direction=>{
