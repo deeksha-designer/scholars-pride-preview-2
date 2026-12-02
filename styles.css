@@ -1662,3 +1662,43 @@ body.menu-open .hero-rail .menu-toggle span:last-child{display:block;color:#fff}
   .campus-row{animation-play-state:paused!important}
   .button,.admission-cta,.stage-tabs button,.campus-row img{transition:none!important}
 }
+
+/* Final UI-consistency pass: section rhythm, controls, icons and menu overlay. */
+html{scrollbar-gutter:stable}
+.about-stats-title{margin:0 0 clamp(32px,4vw,48px)!important}
+.journey{background:#f4f0eb!important}
+.stage-tabs button[aria-selected=true] span,.stage-tabs button[aria-selected=true] strong,.stage-tabs button[aria-selected=true] small{color:#fff!important}
+.media-pause{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.media-pause:focus-visible{width:auto!important;height:auto!important;min-height:42px!important;clip:auto!important;margin:0!important;padding:9px 14px!important;overflow:visible!important;z-index:20!important}
+.hero-video-pause:focus-visible{right:calc(var(--rail-width) + var(--pad));bottom:clamp(28px,4vh,48px)}
+.campus-pause:focus-visible{top:18px;right:var(--pad)}
+.button,.admission-cta,.menu-action{min-height:48px!important;gap:10px;padding:12px 20px!important;border-radius:2px!important;font-family:var(--font-body)!important;font-size:14px!important;font-weight:750!important;letter-spacing:0!important;transition:transform .18s ease-out,background-color .18s ease-out,color .18s ease-out!important}
+.button i,.admission-cta i,.text-link i,.footer-call i,.campus-card-arrow{font-size:.88em;transition:transform .18s ease-out}
+.button:hover i,.admission-cta:hover i,.text-link:hover i,.footer-call:hover i{transform:translateX(3px)}
+.site-footer .footer-cta,.site-footer .footer-cta .section-title,.site-footer .footer-cta .section-title .heading-accent,.site-footer .footer-cta p,.site-footer .footer-cta a{color:#fff!important}
+.site-footer .footer-cta .heading-accent{font-weight:700!important}
+.footer-call{display:inline-flex;align-items:center;gap:9px;font-weight:750;text-decoration:none}
+.menu-wordmark img{filter:brightness(0) invert(1)!important}
+.menu-socials{gap:18px!important}
+.menu-socials a{width:auto!important;height:auto!important;border:0!important;border-radius:0!important;color:#fff!important;background:transparent!important}
+.menu-socials i{font-size:20px!important}
+.menu-socials i svg{display:none!important}
+.menu-socials i::before{display:block!important}
+.hero-rail .menu-toggle .rail-symbol{display:inline-grid;width:22px;height:22px;place-items:center;font-size:20px!important;line-height:1!important}
+body.menu-open{padding-right:var(--rail-width)!important}
+body.menu-open .hero-rail .menu-toggle{margin-top:20px!important}
+body.menu-open .hero-rail .menu-toggle .rail-symbol{font-size:20px!important}
+.fullscreen-menu{transform:none!important;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility .22s step-end}
+.fullscreen-menu.is-open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .22s ease}
+.fullscreen-menu-inner{padding-top:clamp(34px,6vh,74px)!important;padding-bottom:clamp(34px,6vh,64px)!important}
+.menu-quick-actions{margin-top:clamp(54px,9vh,110px)!important;margin-bottom:clamp(46px,7vh,84px)!important}
+.menu-columns{align-items:start}
+.menu-column{min-height:250px;padding-right:clamp(24px,3vw,54px)!important;padding-left:clamp(24px,3vw,54px)!important}
+.menu-column:first-child{padding-left:0!important}
+.menu-columns h2{font-size:22px!important;line-height:1.2}
+.menu-columns a{padding:5px 0!important;line-height:1.45!important}
+@media(max-width:760px){
+  .hero-video-pause:focus-visible{right:calc(var(--rail-width) + 16px);bottom:26px}
+  .campus-pause:focus-visible{right:16px}
+  .menu-column{min-height:0;padding:0 0 24px!important}
+}

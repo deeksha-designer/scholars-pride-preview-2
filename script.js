@@ -7,7 +7,7 @@ function setMenu(open){
   nav.classList.toggle('is-open',open);
   nav.setAttribute('aria-hidden',String(!open));
   document.body.classList.toggle('menu-open',open);
-  menuButtons.forEach(menuButton=>{const symbol=menuButton.querySelector('.rail-symbol');const label=menuButton.querySelector('span:last-child');if(symbol)symbol.textContent=open?'×':'☰';if(label)label.textContent=open?'Close':'Menu'});
+  menuButtons.forEach(menuButton=>{const symbol=menuButton.querySelector('.rail-symbol');const label=menuButton.querySelector('span:last-child');if(symbol)symbol.className=`rail-symbol fa-solid ${open?'fa-xmark':'fa-bars'}`;if(label)label.textContent=open?'Close':'Menu'});
   if(open){menuReturnFocus=document.activeElement;requestAnimationFrame(()=>menuButtons[0]?.focus())}
   else if(menuReturnFocus instanceof HTMLElement){menuReturnFocus.focus()}
 }
@@ -70,7 +70,7 @@ const stageContent={
 const stageTabs=[...document.querySelectorAll('.stage-tabs [role="tab"]')];
 const stagePanel=document.querySelector('#stage-panel');
 const journeyImage=document.querySelector('.journey-image');
-function selectStage(key,focus=false){const tab=stageTabs.find(item=>item.dataset.stage===key);if(!tab)return;stageTabs.forEach(item=>item.setAttribute('aria-selected',String(item===tab)));const item=stageContent[key];stagePanel.innerHTML=`<h3>${item.title}</h3><p>${item.body}</p><div><a class="text-link" href="https://www.scholarspride.edu.in/academics-overview/">Academic overview <span>→</span></a><a class="text-link" href="https://www.scholarspride.edu.in/academic-syllabus/">View syllabus <span>↗</span></a></div>`;if(journeyImage){journeyImage.classList.add('is-changing');requestAnimationFrame(()=>{journeyImage.src=item.image;journeyImage.alt=item.alt;journeyImage.classList.remove('is-changing')})}if(focus)tab.focus()}
+function selectStage(key,focus=false){const tab=stageTabs.find(item=>item.dataset.stage===key);if(!tab)return;stageTabs.forEach(item=>item.setAttribute('aria-selected',String(item===tab)));const item=stageContent[key];stagePanel.innerHTML=`<h3>${item.title}</h3><p>${item.body}</p><div><a class="text-link" href="https://www.scholarspride.edu.in/academics-overview/">Academic overview <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a class="text-link" href="https://www.scholarspride.edu.in/academic-syllabus/">View syllabus <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>`;if(journeyImage){journeyImage.classList.add('is-changing');requestAnimationFrame(()=>{journeyImage.src=item.image;journeyImage.alt=item.alt;journeyImage.classList.remove('is-changing')})}if(focus)tab.focus()}
 stageTabs.forEach((tab,index)=>{tab.addEventListener('click',()=>selectStage(tab.dataset.stage));tab.addEventListener('keydown',event=>{if(!['ArrowRight','ArrowLeft','ArrowDown','ArrowUp','Home','End'].includes(event.key))return;event.preventDefault();let next=index;if(event.key==='Home')next=0;else if(event.key==='End')next=stageTabs.length-1;else if(['ArrowRight','ArrowDown'].includes(event.key))next=(index+1)%stageTabs.length;else next=(index-1+stageTabs.length)%stageTabs.length;selectStage(stageTabs[next].dataset.stage,true)})});
 document.querySelectorAll('[data-select-stage]').forEach(link=>link.addEventListener('click',()=>selectStage(link.dataset.selectStage)));
 
