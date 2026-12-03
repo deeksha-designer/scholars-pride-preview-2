@@ -173,6 +173,8 @@ searchDialog?.addEventListener('click',event=>{if(event.target===searchDialog)se
 
 const documentDialog=document.querySelector('#document-dialog');
 const documentAuthForm=document.querySelector('#document-auth-form');
+const documentDialogTitle=document.querySelector('#document-dialog-title');
+const documentDialogCopy=document.querySelector('.document-dialog-copy');
 const documentIdInput=document.querySelector('#document-id');
 const documentRole=document.querySelector('#document-role');
 const documentEmail=document.querySelector('#document-email');
@@ -189,6 +191,8 @@ function resetDocumentDialog(documentId){
   documentChallenge='';
   documentAuthForm?.reset();
   documentAuthForm?.classList.remove('is-otp-step');
+  if(documentDialogTitle)documentDialogTitle.textContent='Verify your registered email';
+  if(documentDialogCopy)documentDialogCopy.textContent='Choose your approved role. We’ll send a short-lived verification code to your registered email.';
   if(documentIdInput)documentIdInput.value=documentId;
   if(documentOtpStep)documentOtpStep.hidden=true;
   if(documentStatus)documentStatus.textContent='';
@@ -206,8 +210,7 @@ function closeDocumentDialog(){documentDialog?.close();if(documentReturnFocus in
 document.querySelector('.document-dialog-close')?.addEventListener('click',closeDocumentDialog);
 documentDialog?.addEventListener('click',event=>{if(event.target===documentDialog)closeDocumentDialog()});
 
-documentAuthForm?.addEventListener('submit',async event=>{
-  event.preventDefault();
+async function requestDocumentOtp(){
   documentStatus.textContent='Sending a secure verification code…';
   try{
     const response=await fetch('/api/document-access',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'request-otp',documentId:documentIdInput.value,role:documentRole.value,email:documentEmail.value})});
@@ -215,12 +218,33 @@ documentAuthForm?.addEventListener('submit',async event=>{
     if(!response.ok)throw new Error(data.error||'Verification code could not be sent.');
     documentChallenge=data.challenge;
     documentAuthForm.classList.add('is-otp-step');
+    if(documentDialogTitle)documentDialogTitle.textContent='Enter verification code';
+    if(documentDialogCopy)documentDialogCopy.textContent=`We sent a 6-digit code to ${documentEmail.value}.`;
     documentOtpStep.hidden=false;
     documentOtp.required=true;
     documentStatus.textContent='Code sent. It expires in 10 minutes.';
     documentOtp.focus();
   }catch(error){documentStatus.textContent=error.message}
+}
+
+documentAuthForm?.addEventListener('submit',async event=>{
+  event.preventDefault();
+  await requestDocumentOtp();
 });
+
+document.querySelector('#document-change-email')?.addEventListener('click',()=>{
+  documentChallenge='';
+  documentAuthForm.classList.remove('is-otp-step');
+  documentOtpStep.hidden=true;
+  documentOtp.required=false;
+  documentOtp.value='';
+  if(documentDialogTitle)documentDialogTitle.textContent='Verify your registered email';
+  if(documentDialogCopy)documentDialogCopy.textContent='Choose your approved role. We’ll send a short-lived verification code to your registered email.';
+  documentStatus.textContent='';
+  documentEmail.focus();
+});
+
+document.querySelector('#document-resend-otp')?.addEventListener('click',requestDocumentOtp);
 
 async function renderAdminUsers(users){
   documentAdminList.replaceChildren();

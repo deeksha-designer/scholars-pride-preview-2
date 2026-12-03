@@ -91,6 +91,7 @@ async function logAccess(event) {
 }
 
 async function sendOtp(email, otp, title) {
+  if (process.env.NODE_ENV !== 'production' && process.env.DOCUMENT_TEST_OTP) return;
   if (!process.env.RESEND_API_KEY || !process.env.DOCUMENT_EMAIL_FROM) throw new Error('Email OTP delivery is not configured.');
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST', headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },

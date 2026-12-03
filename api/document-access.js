@@ -20,7 +20,7 @@ module.exports = async function handler(request, response) {
         await security.logAccess({ event: 'otp_denied', email, role, documentId, ip });
         return response.status(403).json({ error: 'This email is not approved for the selected role and document.' });
       }
-      const otp = String(crypto.randomInt(100000, 1000000));
+      const otp = process.env.NODE_ENV !== 'production' && process.env.DOCUMENT_TEST_OTP ? String(process.env.DOCUMENT_TEST_OTP) : String(crypto.randomInt(100000, 1000000));
       await security.sendOtp(email, otp, document.title);
       await security.logAccess({ event: 'otp_sent', email, role, documentId, ip });
       return response.status(200).json({ challenge: security.otpChallenge({ email, role, documentId, otp }), expiresIn: 600 });

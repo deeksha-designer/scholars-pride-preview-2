@@ -17,7 +17,7 @@
     />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="styles.css?v=60" />
-    <link rel="stylesheet" href="refinements.css?v=16" />
+    <link rel="stylesheet" href="refinements.css?v=17" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -391,6 +391,7 @@
         <div class="document-otp-step" id="document-otp-step" hidden>
           <label for="document-otp">6-digit email code</label>
           <input id="document-otp" name="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" />
+          <div class="document-otp-actions"><button type="button" id="document-change-email">Change email</button><button type="button" id="document-resend-otp">Resend OTP</button></div>
           <button class="button cta" type="button" id="document-verify-otp">Verify and open PDF <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
         </div>
         <p class="document-auth-status" id="document-auth-status" role="status" aria-live="polite"></p>
@@ -439,7 +440,6 @@
         <div class="hero-video-scrim" aria-hidden="true"></div>
         <div class="hero-video-copy header-frame">
           <h1><span class="hero-title-prefix">We are</span> <span class="hero-word-rotator" aria-live="polite"><span class="is-active">Explorers.</span><span>Innovators.</span><span>Learners.</span><span>Creators.</span><span>Leaders.</span></span></h1>
-          <span>Purposeful learning, confident expression and a complete CBSE journey from Pre-Nursery to Class XII.</span>
         </div>
         <button class="media-pause hero-video-pause" type="button" aria-pressed="false" aria-label="Pause hero video"><i class="fa-solid fa-pause" aria-hidden="true"></i><span>Pause video</span></button>
       </section>
@@ -1342,6 +1342,6 @@
         <div class="footer-wordmark" aria-hidden="true">Scholars Pride</div>
       </div>
     </footer>
-    <script src="script.js?v=36"></script>
+    <script src="script.js?v=37"></script>
   </body>
 </html>
