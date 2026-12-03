@@ -171,6 +171,100 @@ searchInput?.addEventListener('input',()=>renderSearch(searchInput.value));
 searchResults?.addEventListener('click',event=>{if(event.target.closest('a'))searchDialog.close()});
 searchDialog?.addEventListener('click',event=>{if(event.target===searchDialog)searchDialog.close()});
 
+const documentDialog=document.querySelector('#document-dialog');
+const documentAuthForm=document.querySelector('#document-auth-form');
+const documentIdInput=document.querySelector('#document-id');
+const documentRole=document.querySelector('#document-role');
+const documentEmail=document.querySelector('#document-email');
+const documentOtpStep=document.querySelector('#document-otp-step');
+const documentOtp=document.querySelector('#document-otp');
+const documentStatus=document.querySelector('#document-auth-status');
+const documentAdminPanel=document.querySelector('#document-admin-panel');
+const documentAdminList=document.querySelector('#document-admin-list');
+let documentChallenge='';
+let documentReturnFocus=null;
+
+function resetDocumentDialog(documentId){
+  documentChallenge='';
+  documentAuthForm?.reset();
+  if(documentIdInput)documentIdInput.value=documentId;
+  if(documentOtpStep)documentOtpStep.hidden=true;
+  if(documentAdminPanel)documentAdminPanel.hidden=true;
+  if(documentStatus)documentStatus.textContent='';
+}
+
+document.querySelectorAll('.document-protected-link').forEach(trigger=>trigger.addEventListener('click',()=>{
+  documentReturnFocus=trigger;
+  setMenu(false);
+  resetDocumentDialog(trigger.dataset.documentId||'');
+  documentDialog?.showModal();
+  requestAnimationFrame(()=>documentRole?.focus());
+}));
+
+function closeDocumentDialog(){documentDialog?.close();if(documentReturnFocus instanceof HTMLElement)documentReturnFocus.focus()}
+document.querySelector('.document-dialog-close')?.addEventListener('click',closeDocumentDialog);
+documentDialog?.addEventListener('click',event=>{if(event.target===documentDialog)closeDocumentDialog()});
+
+documentAuthForm?.addEventListener('submit',async event=>{
+  event.preventDefault();
+  documentStatus.textContent='Sending a secure verification code…';
+  try{
+    const response=await fetch('/api/document-access',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'request-otp',documentId:documentIdInput.value,role:documentRole.value,email:documentEmail.value})});
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||'Verification code could not be sent.');
+    documentChallenge=data.challenge;
+    documentOtpStep.hidden=false;
+    documentOtp.required=true;
+    documentStatus.textContent='Code sent. It expires in 10 minutes.';
+    documentOtp.focus();
+  }catch(error){documentStatus.textContent=error.message}
+});
+
+async function renderAdminUsers(users){
+  documentAdminList.replaceChildren();
+  users.forEach(user=>{
+    const row=document.createElement('div');row.className='document-admin-user';
+    const copy=document.createElement('span');copy.textContent=`${user.email} · ${user.role.replace('_',' ')} · ${(user.documents||[]).join(', ')}`;
+    const remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.dataset.email=user.email;
+    row.append(copy,remove);documentAdminList.append(row);
+  });
+}
+
+async function loadAdminUsers(){
+  const response=await fetch('/api/document-admin',{cache:'no-store'});const data=await response.json();
+  if(!response.ok)throw new Error(data.error||'Admin access could not be loaded.');
+  await renderAdminUsers(data.users||[]);
+}
+
+document.querySelector('#document-verify-otp')?.addEventListener('click',async()=>{
+  if(!documentOtp.reportValidity())return;
+  const pdfWindow=window.open('about:blank','_blank');
+  if(pdfWindow)pdfWindow.opener=null;
+  documentStatus.textContent='Verifying code…';
+  try{
+    const response=await fetch('/api/document-access',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'verify-otp',challenge:documentChallenge,otp:documentOtp.value})});
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||'Verification failed.');
+    if(pdfWindow)pdfWindow.location=data.openUrl;else window.open(data.openUrl,'_blank','noopener');
+    documentStatus.textContent='Verified. The secure PDF has opened in a new tab.';
+    if(data.admin){documentAdminPanel.hidden=false;await loadAdminUsers()}
+  }catch(error){pdfWindow?.close();documentStatus.textContent=error.message}
+});
+
+document.querySelector('#admin-add-user')?.addEventListener('click',async()=>{
+  const email=document.querySelector('#admin-user-email').value;
+  const role=document.querySelector('#admin-user-role').value;
+  const documents=[...document.querySelectorAll('[name="admin-doc"]:checked')].map(input=>input.value);
+  documentStatus.textContent='Saving approved access…';
+  try{const response=await fetch('/api/document-admin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'add',email,role,documents})});const data=await response.json();if(!response.ok)throw new Error(data.error);await renderAdminUsers(data.users||[]);documentStatus.textContent='Approved access saved.'}catch(error){documentStatus.textContent=error.message}
+});
+
+documentAdminList?.addEventListener('click',async event=>{
+  const remove=event.target.closest('button[data-email]');if(!remove)return;
+  documentStatus.textContent='Removing approved access…';
+  try{const response=await fetch('/api/document-admin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'remove',email:remove.dataset.email})});const data=await response.json();if(!response.ok)throw new Error(data.error);await renderAdminUsers(data.users||[]);documentStatus.textContent='Approved access removed.'}catch(error){documentStatus.textContent=error.message}
+});
+
 const enquiryDialog=document.querySelector('#enquiry-dialog');
 function showEnquiry(){if(enquiryDialog&&!enquiryDialog.open)enquiryDialog.showModal()}
 document.querySelector('.enquiry-open')?.addEventListener('click',showEnquiry);
