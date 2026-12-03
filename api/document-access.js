@@ -15,7 +15,8 @@ module.exports = async function handler(request, response) {
       if (!document || !security.ROLES.has(role)) return response.status(400).json({ error: 'Choose a valid document and role.' });
       if (!await security.rateLimit(`otp:${ip}:${email}`, 5, 900)) return response.status(429).json({ error: 'Too many code requests. Please try again later.' });
       const user = await security.approvedUser(email);
-      const permitted = user && user.role === role && (user.documents || []).includes(documentId) && document.roles.includes(role);
+      const userRoles = user ? (Array.isArray(user.roles) ? user.roles : [user.role]) : [];
+      const permitted = user && userRoles.includes(role) && (user.documents || []).includes(documentId) && document.roles.includes(role);
       if (!permitted) {
         await security.logAccess({ event: 'otp_denied', email, role, documentId, ip });
         return response.status(403).json({ error: 'This email is not approved for the selected role and document.' });
@@ -30,7 +31,8 @@ module.exports = async function handler(request, response) {
       const payload = security.verifyOtp(request.body?.challenge, request.body?.otp);
       if (!payload) return response.status(401).json({ error: 'The code is invalid or expired.' });
       const user = await security.approvedUser(payload.email);
-      if (!user || user.role !== payload.role || !(user.documents || []).includes(payload.documentId)) return response.status(403).json({ error: 'Document permission is no longer active.' });
+      const userRoles = user ? (Array.isArray(user.roles) ? user.roles : [user.role]) : [];
+      if (!user || !userRoles.includes(payload.role) || !(user.documents || []).includes(payload.documentId)) return response.status(403).json({ error: 'Document permission is no longer active.' });
       const token = security.accessToken({ email: payload.email, role: payload.role, documentId: payload.documentId });
       if (payload.role === 'school_admin') response.setHeader('Set-Cookie', `sp_document_admin=${security.adminToken(payload)}; Path=/api/document-admin; HttpOnly; Secure; SameSite=Strict; Max-Age=3600`);
       await security.logAccess({ event: 'otp_verified', email: payload.email, role: payload.role, documentId: payload.documentId, ip });
