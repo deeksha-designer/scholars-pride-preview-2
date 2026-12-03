@@ -7,35 +7,25 @@ function setMenu(open){
   nav.classList.toggle('is-open',open);
   nav.setAttribute('aria-hidden',String(!open));
   document.body.classList.toggle('menu-open',open);
-  menuButtons.forEach(menuButton=>{const symbol=menuButton.querySelector('.rail-symbol');const label=menuButton.querySelector('span:last-child');if(symbol)symbol.className=`rail-symbol fa-solid ${open?'fa-xmark':'fa-bars'}`;if(label)label.textContent=open?'Close':'Menu'});
+  menuButtons.forEach(menuButton=>{const symbol=menuButton.querySelector('.rail-symbol');const label=menuButton.querySelector('span:last-child');if(symbol)symbol.innerHTML=open?'<svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></svg>':'<svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16" /></svg>';if(label)label.textContent=open?'Close':'Menu'});
   if(open){menuReturnFocus=document.activeElement;requestAnimationFrame(()=>menuButtons[0]?.focus())}
   else if(menuReturnFocus instanceof HTMLElement){menuReturnFocus.focus()}
 }
 
-// Keep the transparent action rail legible as it crosses dark and light sections.
+// Keep the transparent action rail legible without recalculating layout on every scroll event.
 (() => {
   const rail = document.querySelector('.hero-rail');
   const hero = document.querySelector('.hero-video');
   const header = document.querySelector('.redesigned-header');
   if (!rail) return;
 
-  const isLightAt = (sampleX, sampleY) => {
+  const isLightAt = (sampleX, sampleY, heroRect) => {
+    if (heroRect && sampleY >= heroRect.top && sampleY <= heroRect.bottom) return false;
     const surface = document.elementsFromPoint(sampleX, sampleY).find((element) =>
       !element.closest('.hero-rail, .redesigned-header, .fullscreen-menu, dialog')
     );
-    if (!surface || surface.closest('.hero-video')) return false;
-
-    let node = surface;
-    let rgb = [255, 255, 255];
-    while (node && node !== document.documentElement) {
-      const match = getComputedStyle(node).backgroundColor.match(/rgba?\((\d+(?:\.\d+)?),\s*(\d+(?:\.\d+)?),\s*(\d+(?:\.\d+)?)(?:,\s*(\d+(?:\.\d+)?))?\)/);
-      if (match && Number(match[4] ?? 1) > 0.15) {
-        rgb = match.slice(1, 4).map(Number);
-        break;
-      }
-      node = node.parentElement;
-    }
-    return (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255 > 0.62;
+    if (!surface) return true;
+    return !surface.closest('.principal, .admissions, .footer-cta, .fullscreen-menu');
   };
 
   const updateRailContrast = () => {
@@ -43,21 +33,28 @@ function setMenu(open){
     rail.classList.toggle('header-past', headerPast);
     const railWidth = rail.getBoundingClientRect().width;
     const sampleX = Math.max(1, window.innerWidth - railWidth - 2);
-    rail.classList.remove('is-on-light');
+    const heroRect = hero?.getBoundingClientRect();
     rail.querySelectorAll(':scope > a, :scope > button').forEach((control) => {
       const rect = control.getBoundingClientRect();
       const sampleY = Math.max(1, Math.min(window.innerHeight - 1, rect.top + rect.height / 2));
-      control.classList.toggle('is-on-light', isLightAt(sampleX, sampleY));
+      control.classList.toggle('is-on-light', isLightAt(sampleX, sampleY, heroRect));
     });
-    const heroEdge = hero ? Math.max(0, Math.min(window.innerHeight, hero.getBoundingClientRect().bottom)) : 0;
-    rail.style.setProperty('--hero-edge', `${heroEdge}px`);
+    rail.classList.toggle('rail-on-light', isLightAt(sampleX, window.innerHeight / 2, heroRect));
   };
 
-  window.addEventListener('scroll', updateRailContrast, { passive: true });
-  window.addEventListener('resize', updateRailContrast);
+  let frame = 0;
+  const scheduleRailUpdate = () => {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      updateRailContrast();
+    });
+  };
+
+  window.addEventListener('scroll', scheduleRailUpdate, { passive: true });
+  window.addEventListener('resize', scheduleRailUpdate);
   updateRailContrast();
-  requestAnimationFrame(updateRailContrast);
-  window.setTimeout(updateRailContrast, 250);
+  requestAnimationFrame(scheduleRailUpdate);
 })();
 menuButtons.forEach(menuButton=>menuButton.addEventListener('click',()=>setMenu(menuButton.getAttribute('aria-expanded')!=='true')));
 nav?.addEventListener('click',event=>{if(event.target.closest('a'))setMenu(false)});

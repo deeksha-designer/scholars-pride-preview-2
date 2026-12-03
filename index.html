@@ -17,7 +17,7 @@
     />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="styles.css?v=60" />
-    <link rel="stylesheet" href="refinements.css?v=9" />
+    <link rel="stylesheet" href="refinements.css?v=10" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -50,9 +50,9 @@
       </nav>
     </header>
     <aside class="hero-rail" aria-label="Quick actions">
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open full menu"><i class="rail-symbol fa-solid fa-bars" aria-hidden="true"></i><span>Menu</span></button>
-      <button class="search-open" type="button" aria-haspopup="dialog" aria-controls="site-search" aria-label="Search Scholars Pride"><i class="rail-symbol fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>Search</span></button>
-      <a class="rail-phone" href="tel:9811830100" aria-label="Call Scholars Pride School at 98118 30100"><i class="rail-symbol fa-solid fa-phone" aria-hidden="true"></i><span>Phone</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open full menu"><span class="rail-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16" /></svg></span><span>Menu</span></button>
+      <button class="search-open" type="button" aria-haspopup="dialog" aria-controls="site-search" aria-label="Search Scholars Pride"><span class="rail-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg></span><span>Search</span></button>
+      <a class="rail-phone" href="tel:9811830100" aria-label="Call Scholars Pride School at 98118 30100"><span class="rail-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.2 3.5H4.8c-.8 0-1.4.6-1.3 1.4C4.2 13.2 10.8 19.8 19.1 20.5c.8.1 1.4-.5 1.4-1.3v-2.4l-4.1-1.1-1.3 2.1a15.5 15.5 0 0 1-8.9-8.9l2.1-1.3-1.1-4.1Z" /></svg></span><span>Phone</span></a>
       <button class="enquiry-open" type="button" aria-haspopup="dialog" aria-controls="enquiry-dialog" aria-label="Open admission enquiry form"><img src="assets/logo.png" alt="" /></button>
     </aside>
     <header class="site-header legacy-header" aria-hidden="true" hidden>
@@ -424,22 +424,10 @@
           <h2 class="section-title" id="about-title">Welcome to Scholars <span class="heading-accent">Pride School.</span></h2>
         </div>
         <div class="about-video">
-          <iframe
-            src="https://www.youtube.com/embed/lgrnNBpPbKM?rel=0&amp;playsinline=1"
-            title="Scholars Pride School introduction video"
-            loading="lazy"
-            allow="
-              accelerometer;
-              autoplay;
-              clipboard-write;
-              encrypted-media;
-              gyroscope;
-              picture-in-picture;
-              web-share;
-            "
-            referrerpolicy="origin-when-cross-origin"
-            allowfullscreen
-          ></iframe>
+          <video controls playsinline preload="none" poster="assets/hero-vzzx-poster.jpg" aria-label="Scholars Pride School introduction video">
+            <source src="assets/hero3.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
         </div>
         <div class="about-story">
           <p class="about-lead">Founded in 1980 as Gita Convent School, the institution became Scholars Pride in 2016—carrying forward a long-standing commitment to learning in Faridabad.</p>
@@ -1290,6 +1278,6 @@
         <div class="footer-wordmark" aria-hidden="true">Scholars Pride</div>
       </div>
     </footer>
-    <script src="script.js?v=31"></script>
+    <script src="script.js?v=32"></script>
   </body>
 </html>
