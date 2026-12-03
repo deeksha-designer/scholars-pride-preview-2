@@ -19,16 +19,16 @@
 .redesigned-header .hero-header-link{font-size:16px}
 .redesigned-header .portal-link,.redesigned-header .portal-link:visited{border:1px solid var(--red)!important;border-radius:999px!important;background:var(--red)!important;color:#fff!important;text-transform:none}
 .redesigned-header .portal-link:hover,.redesigned-header .portal-link:focus-visible{border-color:var(--red-dark)!important;background:var(--red-dark)!important;color:#fff!important}
-.hero-rail{--header-strip-height:100px;background:transparent!important;color:#fff!important}
+.hero-rail{--header-strip-height:100px;--hero-start:var(--header-strip-height);--hero-end:100dvh;background:transparent!important;color:#fff!important}
 .hero-rail:after{position:absolute;z-index:-2;top:0;right:0;width:100%;height:var(--header-strip-height);background:#fff;content:"";opacity:1;pointer-events:none;transition:opacity .18s ease-out}
 .hero-rail.header-past:after{opacity:0}
-.hero-rail:before{background:rgba(255,255,255,.68)}
-.hero-rail.rail-on-light:before{background:rgba(17,17,17,.42)}
+.hero-rail:before{background:linear-gradient(to bottom,#111 0,#111 var(--hero-start),#fff var(--hero-start),#fff var(--hero-end),#111 var(--hero-end),#111 100%)}
 .hero-rail .menu-toggle:hover,.hero-rail .menu-toggle:focus-visible{background:transparent!important;color:inherit!important;opacity:1!important}
 .hero-rail>a,.hero-rail>button{color:#fff!important}
 .hero-rail>a.is-on-light,.hero-rail>button.is-on-light{color:#111!important}
 .hero-rail:not(.header-past) .menu-toggle{color:var(--ink)!important}
-.hero-rail .rail-symbol svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero-rail>a:not(.enquiry-open)>span:last-child,.hero-rail>button:not(.enquiry-open)>span:last-child{font-size:12px;font-weight:700;line-height:1.2}
+.hero-rail .rail-symbol svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 body.menu-open .hero-rail{background:var(--red)!important}
 body.menu-open .hero-rail:after{opacity:0}
 body.menu-open .hero-rail:before{background:#fff}

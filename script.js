@@ -34,12 +34,15 @@ function setMenu(open){
     const railWidth = rail.getBoundingClientRect().width;
     const sampleX = Math.max(1, window.innerWidth - railWidth - 2);
     const heroRect = hero?.getBoundingClientRect();
+    const heroStart = heroRect ? Math.max(0, Math.min(window.innerHeight, Math.round(heroRect.top))) : 0;
+    const heroEnd = heroRect ? Math.max(heroStart, Math.min(window.innerHeight, Math.round(heroRect.bottom))) : 0;
+    rail.style.setProperty('--hero-start', `${heroStart}px`);
+    rail.style.setProperty('--hero-end', `${heroEnd}px`);
     rail.querySelectorAll(':scope > a, :scope > button').forEach((control) => {
       const rect = control.getBoundingClientRect();
       const sampleY = Math.max(1, Math.min(window.innerHeight - 1, rect.top + rect.height / 2));
       control.classList.toggle('is-on-light', isLightAt(sampleX, sampleY, heroRect));
     });
-    rail.classList.toggle('rail-on-light', isLightAt(sampleX, window.innerHeight / 2, heroRect));
   };
 
   let frame = 0;
