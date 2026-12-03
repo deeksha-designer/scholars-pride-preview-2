@@ -16,6 +16,7 @@ function setMenu(open){
 (() => {
   const rail = document.querySelector('.hero-rail');
   const hero = document.querySelector('.hero-video');
+  const header = document.querySelector('.redesigned-header');
   if (!rail) return;
 
   const isLightAt = (sampleX, sampleY) => {
@@ -38,6 +39,8 @@ function setMenu(open){
   };
 
   const updateRailContrast = () => {
+    const headerPast = header ? header.getBoundingClientRect().bottom <= 0 : false;
+    rail.classList.toggle('header-past', headerPast);
     const railWidth = rail.getBoundingClientRect().width;
     const sampleX = Math.max(1, window.innerWidth - railWidth - 2);
     rail.classList.remove('is-on-light');
