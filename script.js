@@ -63,6 +63,16 @@ menuButtons.forEach(menuButton=>menuButton.addEventListener('click',()=>setMenu(
 nav?.addEventListener('click',event=>{if(event.target.closest('a'))setMenu(false)});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav?.classList.contains('is-open'))setMenu(false)});
 
+const rotatingHeroWords=[...document.querySelectorAll('.hero-word-rotator>span')];
+if(rotatingHeroWords.length>1&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let rotatingHeroIndex=0;
+  window.setInterval(()=>{
+    rotatingHeroWords[rotatingHeroIndex].classList.remove('is-active');
+    rotatingHeroIndex=(rotatingHeroIndex+1)%rotatingHeroWords.length;
+    rotatingHeroWords[rotatingHeroIndex].classList.add('is-active');
+  },3200);
+}
+
 const stageContent={
   pre:{label:'Pre-Primary',title:'Early foundations, thoughtfully begun.',body:'Scholars Pride welcomes learners from Pre-Nursery onward. Families can explore the school’s official academic overview and class-wise resources below.',image:'assets/gallery-joy.jpg',alt:'A young Scholars Pride learner'},
   primary:{label:'Primary · Classes I–V',title:'Foundations grow into confident learning.',body:'Primary learners progress through Classes I to V. The school’s current class-wise syllabus is available through the official resource link below.',image:'assets/student-classroom.jpeg',alt:'Primary learners at Scholars Pride'},
