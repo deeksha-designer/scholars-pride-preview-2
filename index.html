@@ -17,7 +17,7 @@
     />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="styles.css?v=60" />
-    <link rel="stylesheet" href="refinements.css?v=14" />
+    <link rel="stylesheet" href="refinements.css?v=15" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -381,26 +381,33 @@
         <h2 id="document-dialog-title">Verify your registered email</h2>
         <p class="document-dialog-copy">Choose your approved role. We’ll send a short-lived verification code to your registered email.</p>
         <input id="document-id" name="documentId" type="hidden" />
-        <label for="document-role">Role</label>
-        <select id="document-role" name="role" required><option value="">Select your role</option><option value="parent">Parent</option><option value="cbse_official">Authorised CBSE Official</option><option value="school_admin">School Admin</option></select>
-        <label for="document-email">Registered email</label>
-        <input id="document-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required />
-        <button class="button cta document-request-otp" type="submit">Send verification code <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        <div class="document-identity-step" data-auth-step="identity">
+          <label for="document-role">Role</label>
+          <select id="document-role" name="role" required><option value="">Select your role</option><option value="parent">Parent</option><option value="cbse_official">Authorised CBSE Official</option><option value="school_admin">School Admin</option></select>
+          <label for="document-email">Registered email</label>
+          <input id="document-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required />
+          <button class="button cta document-request-otp" type="submit">Send OTP <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        </div>
         <div class="document-otp-step" id="document-otp-step" hidden>
           <label for="document-otp">6-digit email code</label>
           <input id="document-otp" name="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" />
           <button class="button cta" type="button" id="document-verify-otp">Verify and open PDF <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
         </div>
         <p class="document-auth-status" id="document-auth-status" role="status" aria-live="polite"></p>
-        <section class="document-admin-panel" id="document-admin-panel" aria-labelledby="document-admin-title" hidden>
+      </form>
+    </dialog>
+    <dialog class="document-dialog document-admin-dialog" id="document-admin-dialog" aria-labelledby="document-admin-title">
+      <section class="document-auth-shell document-admin-panel">
+        <button class="document-admin-close document-dialog-close" type="button" aria-label="Close document administration"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+          <p class="document-eyebrow">School Admin</p>
           <h3 id="document-admin-title">Approved email access</h3>
           <div class="document-admin-list" id="document-admin-list"></div>
           <label for="admin-user-email">Add approved email</label><input id="admin-user-email" type="email" placeholder="user@example.com" />
           <label for="admin-user-role">Assigned role</label><select id="admin-user-role"><option value="parent">Parent</option><option value="cbse_official">Authorised CBSE Official</option><option value="school_admin">School Admin</option></select>
           <fieldset><legend>Document permissions</legend><label><input type="checkbox" name="admin-doc" value="trust-deed" checked /> Trust Deed</label><label><input type="checkbox" name="admin-doc" value="institutional-records" /> Internal institutional records</label></fieldset>
           <button class="button cta" type="button" id="admin-add-user">Add approved email <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-        </section>
-      </form>
+          <p class="document-auth-status" id="document-admin-status" role="status" aria-live="polite"></p>
+      </section>
     </dialog>
     <dialog class="enquiry-dialog" id="enquiry-dialog" aria-labelledby="enquiry-title">
       <div class="enquiry-modal">
@@ -925,7 +932,7 @@
         </div>
       </section>
       <section class="quick-access section" aria-labelledby="quick-access-title">
-        <div class="section-heading">
+        <div class="section-heading about-intro">
           <h2 class="section-title" id="quick-access-title">Useful links for the <span class="heading-accent">school community.</span></h2>
           <p>Verified school and education resources, gathered in one place.</p>
         </div>
@@ -1335,6 +1342,6 @@
         <div class="footer-wordmark" aria-hidden="true">Scholars Pride</div>
       </div>
     </footer>
-    <script src="script.js?v=35"></script>
+    <script src="script.js?v=36"></script>
   </body>
 </html>

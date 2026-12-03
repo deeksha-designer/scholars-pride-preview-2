@@ -179,17 +179,18 @@ const documentEmail=document.querySelector('#document-email');
 const documentOtpStep=document.querySelector('#document-otp-step');
 const documentOtp=document.querySelector('#document-otp');
 const documentStatus=document.querySelector('#document-auth-status');
-const documentAdminPanel=document.querySelector('#document-admin-panel');
+const documentAdminDialog=document.querySelector('#document-admin-dialog');
 const documentAdminList=document.querySelector('#document-admin-list');
+const documentAdminStatus=document.querySelector('#document-admin-status');
 let documentChallenge='';
 let documentReturnFocus=null;
 
 function resetDocumentDialog(documentId){
   documentChallenge='';
   documentAuthForm?.reset();
+  documentAuthForm?.classList.remove('is-otp-step');
   if(documentIdInput)documentIdInput.value=documentId;
   if(documentOtpStep)documentOtpStep.hidden=true;
-  if(documentAdminPanel)documentAdminPanel.hidden=true;
   if(documentStatus)documentStatus.textContent='';
 }
 
@@ -213,6 +214,7 @@ documentAuthForm?.addEventListener('submit',async event=>{
     const data=await response.json();
     if(!response.ok)throw new Error(data.error||'Verification code could not be sent.');
     documentChallenge=data.challenge;
+    documentAuthForm.classList.add('is-otp-step');
     documentOtpStep.hidden=false;
     documentOtp.required=true;
     documentStatus.textContent='Code sent. It expires in 10 minutes.';
@@ -247,22 +249,25 @@ document.querySelector('#document-verify-otp')?.addEventListener('click',async()
     if(!response.ok)throw new Error(data.error||'Verification failed.');
     if(pdfWindow)pdfWindow.location=data.openUrl;else window.open(data.openUrl,'_blank','noopener');
     documentStatus.textContent='Verified. The secure PDF has opened in a new tab.';
-    if(data.admin){documentAdminPanel.hidden=false;await loadAdminUsers()}
+    if(data.admin){await loadAdminUsers();documentDialog.close();documentAdminDialog?.showModal()}
   }catch(error){pdfWindow?.close();documentStatus.textContent=error.message}
 });
+
+document.querySelector('.document-admin-close')?.addEventListener('click',()=>documentAdminDialog?.close());
+documentAdminDialog?.addEventListener('click',event=>{if(event.target===documentAdminDialog)documentAdminDialog.close()});
 
 document.querySelector('#admin-add-user')?.addEventListener('click',async()=>{
   const email=document.querySelector('#admin-user-email').value;
   const role=document.querySelector('#admin-user-role').value;
   const documents=[...document.querySelectorAll('[name="admin-doc"]:checked')].map(input=>input.value);
-  documentStatus.textContent='Saving approved access…';
-  try{const response=await fetch('/api/document-admin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'add',email,role,documents})});const data=await response.json();if(!response.ok)throw new Error(data.error);await renderAdminUsers(data.users||[]);documentStatus.textContent='Approved access saved.'}catch(error){documentStatus.textContent=error.message}
+  documentAdminStatus.textContent='Saving approved access…';
+  try{const response=await fetch('/api/document-admin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'add',email,role,documents})});const data=await response.json();if(!response.ok)throw new Error(data.error);await renderAdminUsers(data.users||[]);documentAdminStatus.textContent='Approved access saved.'}catch(error){documentAdminStatus.textContent=error.message}
 });
 
 documentAdminList?.addEventListener('click',async event=>{
   const remove=event.target.closest('button[data-email]');if(!remove)return;
-  documentStatus.textContent='Removing approved access…';
-  try{const response=await fetch('/api/document-admin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'remove',email:remove.dataset.email})});const data=await response.json();if(!response.ok)throw new Error(data.error);await renderAdminUsers(data.users||[]);documentStatus.textContent='Approved access removed.'}catch(error){documentStatus.textContent=error.message}
+  documentAdminStatus.textContent='Removing approved access…';
+  try{const response=await fetch('/api/document-admin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'remove',email:remove.dataset.email})});const data=await response.json();if(!response.ok)throw new Error(data.error);await renderAdminUsers(data.users||[]);documentAdminStatus.textContent='Approved access removed.'}catch(error){documentAdminStatus.textContent=error.message}
 });
 
 const enquiryDialog=document.querySelector('#enquiry-dialog');
