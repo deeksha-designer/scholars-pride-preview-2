@@ -78,8 +78,9 @@ body.menu-open .hero-rail .menu-toggle{color:#fff!important}
 .about-stats-panel .about-facts p:nth-child(4n) strong{border-color:#7b64b2!important;color:#7b64b2}
 .quick-access{max-width:none;--section-bg:#f7f1e9;background:linear-gradient(90deg,var(--section-bg),transparent)}
 .quick-access>.section-heading,.quick-access-track{width:min(100%,var(--max));margin-inline:auto}
-.quick-access>.section-heading{display:block;text-align:center}
-.quick-access>.section-heading p{max-width:720px;margin-inline:auto}
+.quick-access>.section-heading{display:block;text-align:center!important}
+.quick-access>.section-heading h2,.quick-access>.section-heading p{margin-inline:auto!important;text-align:center!important}
+.quick-access>.section-heading p{max-width:720px}
 .quick-access-track{display:grid;grid-template-columns:repeat(9,minmax(116px,1fr));gap:clamp(14px,1.8vw,28px);margin-top:48px}
 .quick-access-tile{display:flex;min-width:0;align-items:center;flex-direction:column;color:var(--ink);text-align:center;text-decoration:none}
 .quick-access-tile>span{display:grid;width:clamp(72px,6.2vw,94px);aspect-ratio:1;place-items:center;border:1px solid #e4d9cd;border-radius:50%;background:#fff;color:var(--red);transition:transform .18s ease-out,border-color .18s ease-out}
