@@ -7,6 +7,9 @@ quickSections.forEach(section=>section.remove());
 const schoolNumbers=document.querySelector('.about-stats-panel');
 if(quickAccess&&schoolNumbers) schoolNumbers.after(quickAccess);
 document.querySelectorAll('.menu-column .document-protected-link,.footer-links .document-protected-link').forEach(link=>link.remove());
+document.querySelectorAll('.quick-access-tile').forEach(tile=>{const label=tile.querySelector('strong');if(!label)return;const name=label.textContent.trim();if(name==='Gallery 45')label.textContent='Gallery';if(name==='School Pride'){label.textContent='ENTAB';tile.href='https://scholars.campussoft.in/'}if(['Advisory','Parents Anecdote','Latest Court Orders on Fees 2021–22'].includes(name))tile.remove()});
+document.querySelectorAll('.about-stats-panel .about-facts p').forEach(stat=>{const label=stat.querySelector('span');if(!label)return;const name=label.textContent.trim();if(['starting age served','stated school values','school pride'].includes(name.toLowerCase()))stat.remove();if(name==='Upper age served'||name==='National Education Policy followed'){stat.querySelector('strong')?.remove();label.textContent=name==='Upper age served'?'Labs':'Smart Classes'}});
+document.querySelectorAll('.menu-column section,.footer-links>div').forEach(group=>{if(!group.querySelector('h2')?.textContent.includes('Mandatory Documents'))return;for(const label of ['Trust Deed','Internal institutional records']){const item=document.createElement('span');item.className='document-plain-label';item.textContent=label;group.append(item)}});
 function setMenu(open){
   if(!menuButtons.length||!nav)return;
   menuButtons.forEach(menuButton=>{menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close full menu':'Open full menu')});
