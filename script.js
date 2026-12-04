@@ -1,6 +1,10 @@
 const menuButtons=[...document.querySelectorAll('.menu-toggle')];
 const nav=document.querySelector('#primary-nav');
 let menuReturnFocus=null;
+const quickAccess=document.querySelector('.quick-access');
+const schoolNumbers=document.querySelector('.about-stats-panel');
+if(quickAccess&&schoolNumbers) schoolNumbers.after(quickAccess);
+document.querySelectorAll('.menu-column .document-protected-link,.footer-links .document-protected-link').forEach(link=>link.remove());
 function setMenu(open){
   if(!menuButtons.length||!nav)return;
   menuButtons.forEach(menuButton=>{menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close full menu':'Open full menu')});
