@@ -1,7 +1,9 @@
 const menuButtons=[...document.querySelectorAll('.menu-toggle')];
 const nav=document.querySelector('#primary-nav');
 let menuReturnFocus=null;
-const quickAccess=document.querySelector('.quick-access');
+const quickSections=[...document.querySelectorAll('.quick-access')];
+const quickAccess=quickSections.shift();
+quickSections.forEach(section=>section.remove());
 const schoolNumbers=document.querySelector('.about-stats-panel');
 if(quickAccess&&schoolNumbers) schoolNumbers.after(quickAccess);
 document.querySelectorAll('.menu-column .document-protected-link,.footer-links .document-protected-link').forEach(link=>link.remove());
