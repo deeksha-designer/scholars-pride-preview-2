@@ -81,7 +81,7 @@ body.menu-open .hero-rail .menu-toggle{color:#fff!important}
 .quick-access>.section-heading{width:100%;max-width:none;margin-inline:auto;text-align:center!important}
 .quick-access>.section-heading h2,.quick-access>.section-heading p{margin-inline:auto!important;text-align:center!important}
 .quick-access>.section-heading .section-title{font-weight:500!important}
-.quick-access-track{display:grid;grid-template-columns:repeat(9,minmax(116px,1fr));gap:clamp(14px,1.8vw,28px);margin-top:48px}
+.quick-access-track{display:grid;grid-template-columns:repeat(6,minmax(116px,1fr));gap:clamp(14px,1.8vw,28px);margin-top:48px}
 .quick-access-tile{display:flex;min-width:0;align-items:center;flex-direction:column;color:var(--ink);text-align:center;text-decoration:none}
 .quick-access-tile>span{display:grid;width:clamp(72px,6.2vw,94px);aspect-ratio:1;place-items:center;border:1px solid #e4d9cd;border-radius:50%;background:#fff;color:var(--red);transition:transform .18s ease-out,border-color .18s ease-out}
 .quick-access-tile i{font-size:clamp(25px,2vw,34px)}
@@ -135,7 +135,6 @@ body.menu-open .hero-rail .menu-toggle{color:#fff!important}
 .footer-identity p,.footer-links a{color:#000}
 .footer-links a,.footer-links .document-protected-link{display:block;margin:20px 0;color:#000;font-size:16px;line-height:22px;text-decoration:none}
 .document-plain-label{display:block;margin:20px 0;color:inherit;font-size:16px;line-height:22px;cursor:default}
-.about-stats-panel .about-facts p:not(:has(strong))::before{display:block;width:clamp(104px,9vw,138px);aspect-ratio:1;border:1px solid currentColor;border-radius:50%;content:""}
 @media(max-width:1100px){.footer-main .footer-links{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}}
 @media(max-width:760px){.hero-video-copy.header-frame{left:50%;bottom:42px;width:100%;margin:0!important;padding:0 12px!important}.hero-video-copy h1{white-space:normal}.hero-word-rotator{text-align:center}.document-auth-shell{padding:28px 20px}.document-auth-shell h2{padding-right:36px}.footer-main .footer-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}}
 @media(max-width:480px){.footer-main .footer-links{grid-template-columns:1fr}}
